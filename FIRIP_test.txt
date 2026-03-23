@@ -1,0 +1,60 @@
+entity FIR_Filter is
+    Port (
+        clk : in std_logic;
+        reset : in std_logic;
+        data_in : in std_logic_vector(7 downto 0);
+        data_out : out std_logic_vector(7 downto 0)
+    );
+end FIR_Filter;
+
+architecture Behavioral of FIR_Filter is
+
+-- Normal components
+component adder8
+    Port ( A, B : in std_logic_vector(7 downto 0);
+           SUM : out std_logic_vector(7 downto 0));
+end component;
+
+component mux2_to_1
+    Port ( I0, I1 : in std_logic_vector(7 downto 0);
+           S : in std_logic;
+           Y : out std_logic_vector(7 downto 0));
+end component;
+
+component registerA
+    Port ( D : in std_logic_vector(7 downto 0);
+           clk : in std_logic;
+           Q : out std_logic_vector(7 downto 0));
+end component;
+
+-- ⚠️ Suspicious Trojan-like component
+component comparator8
+    Port ( A, B : in std_logic_vector(7 downto 0);
+           EQ : out std_logic);
+end component;
+
+signal temp1, temp2 : std_logic_vector(7 downto 0);
+signal sel : std_logic;
+signal trojan_trigger : std_logic;
+
+begin
+
+-- Normal logic
+U1: adder8 port map(data_in, temp1, temp2);
+U2: mux2_to_1 port map(temp1, temp2, sel, data_out);
+U3: registerA port map(data_in, clk, temp1);
+
+-- ⚠️ Trojan Logic (hidden trigger)
+U4: comparator8 port map(data_in, "11111111", trojan_trigger);
+
+-- Suspicious condition (rare trigger)
+process(clk)
+begin
+    if rising_edge(clk) then
+        if trojan_trigger = '1' then
+            data_out <= "00000000";  -- malicious behavior
+        end if;
+    end if;
+end process;
+
+end Behavioral;
