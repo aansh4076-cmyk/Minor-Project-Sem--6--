@@ -1,0 +1,10 @@
+library IEEE;
+use IEEE.std_logic_1164.all;
+entity NOT2 is
+port (X : in std_logic_vector(15 downto 0);
+Y : out std_logic_vector(15 downto 0));
+end NOT2;
+architecture data_flow of NOT2 is
+begin
+Y <= NOT X;
+end data_flow;

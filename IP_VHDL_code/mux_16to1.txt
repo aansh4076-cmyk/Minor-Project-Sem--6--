@@ -1,0 +1,50 @@
+library IEEE;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_arith.all;
+
+entity mux_16to1 is
+    Port (A16,B16,C16,D16,E16,F16,G16,H16,I16,J16,K16,L16,M16,N16,O16,P16: in std_logic_vector(15 downto 0);
+           MS16 : in std_logic_vector(3 downto 0);
+           MZ16 : out std_logic_vector(15 downto 0));
+end mux_16to1;
+
+architecture mux of mux_16to1 is
+
+begin
+    process(A16,B16,C16,D16,E16,F16,G16,H16,I16,J16,K16,L16,M16,N16,O16,P16,MS16)
+    begin
+    if(MS16="0000")then
+    MZ16<=A16;
+     elsif(MS16="0001")then
+    MZ16<=B16;
+      elsif(MS16="0010")then
+    MZ16<=C16;
+      elsif(MS16="0011")then
+    MZ16<=D16;
+      elsif(MS16="0100")then
+    MZ16<=E16;
+      elsif(MS16="0101")then
+    MZ16<=F16;
+   elsif(MS16="0110")then
+    MZ16<=G16;
+      elsif(MS16="0111")then
+    MZ16<=H16;
+      elsif(MS16="1000")then
+    MZ16<=I16;
+         elsif(MS16="1001")then
+    MZ16<=J16;
+       elsif(MS16="1010")then
+    MZ16<=K16;
+    elsif(MS16="1011")then
+    MZ16<=L16;
+    elsif(MS16="1100")then
+    MZ16<=M16;
+     elsif(MS16="1101")then
+    MZ16<=N16;
+   elsif(MS16="1110")then
+    MZ16<=O16;
+  else
+  MZ16<=P16;
+  end if ;
+  end process ;
+end mux; 

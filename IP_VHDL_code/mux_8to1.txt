@@ -1,0 +1,21 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity mux_8to1 is
+port (MS8: in bit_vector (2 downto 0); 
+F0,F1,F2,F3,F4,F5,F6,F7: in bit_vector (15 downto 0);
+MZ8: out bit_vector(15 downto 0));
+end mux_8to1;
+
+architecture equation of mux_8to1 is
+begin
+with MS8 select
+MZ8 <= F0 when "000",
+F1 when "001",
+F2 when "010",
+F3 when "011",
+F4 when "100",
+F5 when "101",
+F6 when "110",
+F7 when "111";
+end equation;

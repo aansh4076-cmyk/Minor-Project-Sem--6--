@@ -1,0 +1,19 @@
+library ieee;
+use ieee.std_logic_1164.all;
+entity mux2to1 is
+port(A21,B21: in std_logic_vector(15 downto 0);
+MS21: in std_logic;
+MZ21:out std_logic_vector(15 downto 0)
+);
+end mux2to1;
+architecture bhv of mux2to1 is
+begin
+process(A21,B21,MS21)is
+begin
+if(MS21='0')then
+MZ21<=B21;
+else
+MZ21<=A21;
+end if;
+end process;
+end bhv;

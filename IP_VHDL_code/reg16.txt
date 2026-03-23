@@ -1,0 +1,18 @@
+library ieee;
+use ieee.std_logic_1164.all;
+entity reg16 is
+port(rD:in std_logic_vector(15 downto 0);
+		ren: in std_logic;
+     rZ: out std_logic_vector(15 downto 0)
+	
+);
+end reg16;
+architecture bhv of reg16 is
+begin
+process(rD,ren)is
+begin
+if (ren='1')then
+rZ<=rD;
+end if;
+end process;
+end bhv;

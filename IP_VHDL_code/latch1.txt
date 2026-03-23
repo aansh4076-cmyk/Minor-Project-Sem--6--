@@ -1,0 +1,18 @@
+library ieee;
+use ieee.std_logic_1164.all;
+entity latch1 is
+port(L1:in std_logic_vector(15 downto 0);
+    LEN1:in std_logic;
+	  LZ1: out std_logic_vector(15 downto 0)
+	
+);
+end latch1;
+architecture bhv of latch1 is
+begin
+process(L1,LEN1)is
+begin
+if (LEN1='1')then
+LZ1<=L1;
+end if;
+end process;
+end bhv;
